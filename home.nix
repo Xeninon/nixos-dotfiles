@@ -3,6 +3,7 @@ let
   dotfiles = "${config.home.homeDirectory}/nixos-dotfiles/config";
   create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
   configs = {
+    wireplumber = "wireplumber";
     niri = "niri";
     noctalia = "noctalia";
     hypr = "hypr";
