@@ -6,7 +6,6 @@ let
     wireplumber = "wireplumber";
     niri = "niri";
     noctalia = "noctalia";
-    hypr = "hypr";
     foot = "foot";
     nvim = "nvim";
   };
@@ -28,6 +27,15 @@ in
     };
   };
 
+  home.pointerCursor = {
+    gtk.enable = true;
+    x11.enable = true;
+
+    package = pkgs.catppuccin-cursors.mochaMauve;
+    name = "catppuccin-mocha-mauve-cursors";
+    size = 24;
+  };
+
   xdg.userDirs = {
     enable = true;
     pictures = "$HOME/images";
@@ -39,12 +47,13 @@ in
   }) configs;
 
   home.packages = with pkgs; [
+    python3
     neovim
     ripgrep
     nil
     nixd
     clang-tools
-    go
+    go_1_27
     gopls
     rustc
     fd

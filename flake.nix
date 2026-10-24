@@ -1,8 +1,7 @@
 {
-  description = "Nix Hyprland Lua, btw.";
+  description = "Nix Niri";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
-    # hyprland.url = "github:hyprwm/Hyprland/v0.55.0";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -12,6 +11,7 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia/legacy-v4";
       inputs.nixpkgs.follows = "nixpkgs";

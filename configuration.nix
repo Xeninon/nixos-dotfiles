@@ -13,7 +13,10 @@
     ./hardware-configuration.nix
   ];
 
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
 
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
@@ -56,20 +59,12 @@
 
   users.users.rez = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "dialout" "docker" ];
     packages = with pkgs; [
       protonup-ng
       tree
     ];
   };
-
-  # hyprland
-  # programs.hyprland = {
-  #   enable = true;
-  #   xwayland.enable = true;
-  #   package = inputs.hyprland.packages.${pkgs.system}.hyprland;
-  #   portalPackage = inputs.hyprland.packages.${pkgs.system}.xdg-desktop-portal-hyprland;
-  # };
 
   # niri
   programs.niri.enable = true;
@@ -112,6 +107,8 @@
     }))
   ];
 
+  virtualisation.docker.enable = true;
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -130,8 +127,9 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
+  networking.firewall.trustedInterfaces = [ "docker0" ];
   # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 8899 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
