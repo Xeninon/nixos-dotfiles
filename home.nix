@@ -71,7 +71,6 @@ in
     thunar
     gh
     vesktop
-    hyprshot
     fastfetch
     cargo
     stylua
