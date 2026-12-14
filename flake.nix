@@ -1,11 +1,16 @@
 {
-  description = "Nix Niri";
+  description = "Dendritic NixOS configuration for teal";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
+
+    # flake-parts gives us the dendritic module framework. import-tree imports
+    # every .nix file under ./modules automatically.
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    import-tree.url = "github:denful/import-tree";
 
     zen-browser = {
       url = "github:youwen5/zen-browser-flake";
@@ -16,30 +21,11 @@
       url = "github:noctalia-dev/noctalia/legacy-v4";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    opencode.url = "github:anomalyco/opencode";
   };
+
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }:
-    {
-      nixosConfigurations.teal = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [
-          ./configuration.nix
-          ./hardware-configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.rez = import ./home.nix;
-              backupFileExtension = "backup";
-            };
-          }
-        ];
-      };
-    };
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
