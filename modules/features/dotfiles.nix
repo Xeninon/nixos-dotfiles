@@ -1,8 +1,8 @@
 { ... }:
 {
-  # System-level replacement for home-manager's xdg.configFile out-of-store
-  # symlinks. Point these at ~/nixos-dotfiles/config instead if you would
-  # rather keep editing the originals.
+  # Out-of-store symlinks for ~/.config. Point these at
+  # ~/nixos-dotfiles/config instead if you would rather keep editing the
+  # originals.
   flake.nixosModules.dotfiles =
     { config, ... }:
     let

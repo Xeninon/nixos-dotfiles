@@ -35,8 +35,8 @@
         gtk-cursor-theme-size=24
       '';
 
-      # home-manager wrote these into the user's home; do the same with
-      # systemd-tmpfiles so GTK/X11 apps see the cursor theme.
+      # Write these into the user's home with systemd-tmpfiles so GTK/X11
+      # apps see the cursor theme.
       systemd.tmpfiles.rules = [
         "d /home/rez/.config 0755 rez users -"
         "d /home/rez/.config/gtk-3.0 0700 rez users -"

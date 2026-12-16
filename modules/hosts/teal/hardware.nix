@@ -27,9 +27,31 @@
       boot.kernelModules = [ "kvm-intel" ];
       boot.extraModulePackages = [ ];
 
+      # Ephemeral tmpfs root. The old ext4 root partition is mounted at
+      # /persist and holds /nix plus everything listed in
+      # modules/features/ephemeral.nix.
       fileSystems."/" = {
+        device = "none";
+        fsType = "tmpfs";
+        options = [
+          "defaults"
+          "size=4G"
+          "mode=755"
+        ];
+        neededForBoot = true;
+      };
+
+      fileSystems."/persist" = {
         device = "/dev/disk/by-uuid/2cdc54e3-4d96-4763-9f53-b25093e814e6";
         fsType = "ext4";
+        neededForBoot = true;
+      };
+
+      # Keep the Nix store, profiles and nix-daemon state off the tmpfs.
+      fileSystems."/nix" = {
+        device = "/persist/nix";
+        fsType = "none";
+        options = [ "bind" ];
       };
 
       fileSystems."/boot" = {

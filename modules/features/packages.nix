@@ -13,8 +13,7 @@
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
-      # Formerly home.packages in home.nix. User packages belong to the NixOS
-      # user now that home-manager is gone.
+      # User packages belong to the NixOS user.
       users.users.rez.packages = with pkgs; [
         uv
         inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default

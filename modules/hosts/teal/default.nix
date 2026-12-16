@@ -22,6 +22,7 @@
       self.nixosModules.cursor
       self.nixosModules.xdg
       self.nixosModules.dotfiles
+      self.nixosModules.ephemeral
     ];
   };
 }

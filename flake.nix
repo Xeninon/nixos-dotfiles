@@ -23,6 +23,11 @@
     };
 
     opencode.url = "github:anomalyco/opencode";
+
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      flake = false;
+    };
   };
 
   outputs =

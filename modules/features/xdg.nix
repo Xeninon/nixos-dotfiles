@@ -1,7 +1,7 @@
 { ... }:
 {
-  # System-level replacement for home-manager's xdg.userDirs. The store files
-  # are exposed in ~/.config via systemd-tmpfiles symlinks below.
+  # System-level xdg.userDirs. The store files are exposed in ~/.config via
+  # systemd-tmpfiles symlinks below.
   flake.nixosModules.xdg = {
     environment.etc."xdg/user-dirs.dirs".text = ''
       XDG_DESKTOP_DIR="/home/rez/Desktop"
@@ -14,7 +14,7 @@
       XDG_VIDEOS_DIR="/home/rez/Videos"
     '';
 
-    # Same thing home-manager writes so xdg-user-dirs-update leaves the
+    # Same content xdg-user-dirs writes so xdg-user-dirs-update leaves the
     # custom Pictures dir alone.
     environment.etc."xdg/user-dirs.conf".text = "enabled=False";
 
